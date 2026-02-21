@@ -1,0 +1,189 @@
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Body */
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* Header */
+.header {
+    text-align: center;
+    color: white;
+    margin-bottom: 20px;
+}
+
+/* Search Section */
+.search-section {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.search-section input {
+    width: 300px;
+    padding: 10px;
+    border-radius: 25px;
+    border: none;
+    outline: none;
+}
+
+.search-section button {
+    padding: 10px 20px;
+    border-radius: 25px;
+    border: none;
+    background: #28a745;
+    color: white;
+    font-weight: bold;
+    margin-left: 10px;
+    cursor: pointer;
+}
+
+/* Main Container */
+.container {
+    display: flex;
+    gap: 25px;
+}
+
+/* Card Style */
+.card {
+    background: white;
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+/* Form Card */
+.form-card {
+    width: 30%;
+}
+
+.form-card h2 {
+    margin-bottom: 15px;
+}
+
+.form-card label {
+    display: block;
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+.form-card input,
+.form-card textarea {
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+/* Buttons */
+.btn-primary {
+    width: 100%;
+    margin-top: 15px;
+    padding: 10px;
+    border: none;
+    background: linear-gradient(45deg, #007bff, #00c6ff);
+    color: white;
+    font-size: 16px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* Table Card */
+.table-card {
+    width: 70%;
+}
+
+.table-card h2 {
+    margin-bottom: 15px;
+}
+
+/* Table */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+thead {
+    background: linear-gradient(45deg, #4facfe, #00f2fe);
+    color: white;
+}
+
+th, td {
+    padding: 10px;
+    text-align: center;
+    border-bottom: 1px solid #eee;
+}
+
+tr:nth-child(even) {
+    background: #f9f9f9;
+}
+
+/* Action Buttons */
+.btn-update {
+    background: #28a745;
+    color: white;
+    padding: 5px 12px;
+    border-radius: 6px;
+    text-decoration: none;
+    margin-right: 5px;
+}
+
+.btn-delete {
+    background: #dc3545;
+    color: white;
+    padding: 5px 12px;
+    border-radius: 6px;
+    text-decoration: none;
+}
+/* Action column layout */
+.action-cell {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Common button style */
+.action-btn {
+    padding: 6px 14px;
+    border-radius: 6px;
+    text-decoration: none;
+    color: white;
+    font-size: 14px;
+    font-weight: 500;
+    min-width: 70px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+/* Edit button */
+.edit-btn {
+    background: #28a745;
+}
+
+.edit-btn:hover {
+    background: #1e7e34;
+    transform: scale(1.05);
+}
+
+/* Delete button */
+.delete-btn {
+    background: #dc3545;
+}
+
+.delete-btn:hover {
+    background: #b02a37;
+    transform: scale(1.05);
+}
+td, th {
+    text-align: center;
+    vertical-align: middle;
+}

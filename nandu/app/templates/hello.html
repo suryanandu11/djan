@@ -1,0 +1,92 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>User Management Dashboard</title>
+    <link rel="stylesheet" href="{% static 'app/style.css' %}">
+</head>
+
+<body>
+
+<!-- Header -->
+<header class="header">
+    <h1>User Management Dashboard</h1>
+</header>
+
+<!-- Search Bar -->
+<div class="search-section">
+    <form method="GET">
+        <input type="text" name="search" placeholder="Search by name...">
+        <button type="submit">Search</button>
+    </form>
+</div>
+
+<!-- Main Layout -->
+<div class="container">
+
+    <!-- Left Panel - Form -->
+    <div class="card form-card">
+        <h2>Add User</h2>
+        <form method="POST">
+            {% csrf_token %}
+
+            <label>Name</label>
+            <input type="text" name="name" required>
+
+            <label>Email</label>
+            <input type="email" name="email" required>
+
+            <label>Age</label>
+            <input type="number" name="age">
+
+            <label>Address</label>
+            <textarea name="address" required></textarea>
+
+            <button class="btn-primary" type="submit">Save User</button>
+        </form>
+    </div>
+
+    <!-- Right Panel - Table -->
+    <div class="card table-card">
+        <h2>User Records</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Age</th>
+                    <th>Email</th>
+                    <th>Address</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for i in hell %}
+                <tr>
+                    <td>{{ forloop.counter }}</td>
+                    <td>{{ i.name }}</td>
+                    <td>{{ i.age }}</td>
+                    <td>{{ i.email }}</td>
+                    <td>{{ i.address }}</td>
+                    <td class="action-cell">
+                        <a href="{% url 'update_record' i.id %}" class="action-btn edit-btn">Edit</a>
+                        <a href="{% url 'delete_record' i.id %}" class="action-btn delete-btn">Delete</a>
+                        <a href="{% url 'register' %}" class="btn-primary">Go to Register Page</a>
+                        <a href="{% url 'login' %}" class="btn-primary">Login</a>-
+
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="6">No records found</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+</body>
+</html>
